@@ -1,0 +1,206 @@
+{
+  "owner": {
+    "name": "Noam",
+    "title": "Software Engineer",
+    "focus": [
+      "Backend",
+      "Integrations",
+      "Audio / TTS",
+      "Automation"
+    ],
+    "primary_stack": [
+      "Python",
+      "JavaScript",
+      "TypeScript",
+      "React"
+    ],
+    "links": {
+      "github": "https://github.com/noambav"
+    }
+  },
+  "projects": [
+    {
+      "id": "home-assistant-fish-audio",
+      "name": "Home Assistant – Fish Audio TTS Integration",
+      "category": "Open Source",
+      "status": "In progress",
+      "timeframe": {
+        "start": "2025",
+        "end": null
+      },
+      "one_liner": "Adds high-fidelity TTS to Home Assistant Core via Fish Audio SDK—currently in PR review.",
+      "problem": "Home Assistant users want more natural-sounding TTS with a native-quality integration that follows Core standards.",
+      "solution": "Built a Home Assistant Core TTS integration using the Fish Audio SDK and iterated on it through maintainer reviews.",
+      "highlights": [
+        "Introduces a new high-quality TTS option into Home Assistant Core",
+        "Designed and refined through real maintainer feedback cycles"
+      ],
+      "responsibilities": [
+        "Home Assistant Core integration development",
+        "PR iterations and addressing review feedback",
+        "Integration structure and quality alignment"
+      ],
+      "stack": {
+        "languages": [
+          "Python"
+        ],
+        "frameworks": [
+          "Home Assistant Core"
+        ],
+        "sdk": [
+          "Fish Audio SDK"
+        ],
+        "tools": [
+          "Git",
+          "GitHub"
+        ]
+      },
+      "features": [
+        "Home Assistant Core PR workflow",
+        "TTS platform integration",
+        "Iterative review-driven refinement"
+      ],
+      "links": {
+        "github": "https://github.com/home-assistant/core/pull/152000"
+      },
+      "difficulty": "Advanced",
+      "tags": [
+        "Python",
+        "Home Assistant",
+        "TTS",
+        "Open Source"
+      ],
+      "featured": true,
+      "priority": 1
+    },
+    {
+      "id": "tts-dataset-harvester",
+      "name": "TTS Dataset Harvester (Character Voice Extraction Pipeline)",
+      "category": "Tooling / Machine Learning",
+      "status": "Paused",
+      "timeframe": {
+        "start": "2024",
+        "end": null
+      },
+      "one_liner": "A folder-based pipeline that converts raw video episodes into speaker-isolated WAVs plus CSV transcripts for TTS training.",
+      "problem": "TTS training needs clean speaker-specific audio aligned to text, and manually producing it is slow and error-prone at scale.",
+      "solution": "Implemented a modular pipeline that ingests MP4/MKV (and similar formats), slices audio using subtitles, isolates a target speaker using reference-voice embedding similarity, and exports training-ready data.",
+      "highlights": [
+        "Processed source media into speaker-isolated clips with aligned text transcripts",
+        "Dataset used to fine-tune Piper TTS; validated pipeline correctness end-to-end"
+      ],
+      "responsibilities": [
+        "Pipeline architecture and modular design (pluggable embedder/diarizer)",
+        "Reference-voice speaker matching",
+        "Data export formatting for model training"
+      ],
+      "stack": {
+        "languages": [
+          "Python"
+        ],
+        "libraries": [
+          "resemblyzer",
+          "pyannote",
+          "ffmpeg"
+        ],
+        "tools": [
+          "Anaconda",
+          "Git"
+        ]
+      },
+      "features": [
+        "Folder-based ingestion (MP4/MKV/etc.)",
+        "Pluggable embedder/diarizer abstraction",
+        "Reference voice matching via embeddings",
+        "Subtitle-based text alignment",
+        "Exports: WAV folder + CSV metadata"
+      ],
+      "future_work": [
+        "Replace/augment subtitle alignment with STT-based text alignment"
+      ],
+      "notes": [
+        "Used the harvested dataset to fine-tune a Piper TTS model",
+        "Paused due to school time constraints and because Piper quality wasn't competitive",
+        "Fish Audio dramatically outperformed Piper using ~30 seconds of voice data (zero-shot voice cloning), making further Piper investment low-ROI"
+      ],
+      "links": {},
+      "difficulty": "Advanced",
+      "tags": [
+        "Python",
+        "Audio",
+        "TTS",
+        "Data Pipelines",
+        "Machine Learning"
+      ],
+      "featured": true,
+      "priority": 2
+    },
+    {
+      "id": "discord-spotify-overwolf-music-bot",
+      "name": "Discord Music Bot + Spotify OAuth + Overwolf Companion App",
+      "category": "Application",
+      "status": "Completed",
+      "timeframe": {
+        "start": "2023",
+        "end": "2024"
+      },
+      "one_liner": "A Discord music bot that streams audio into voice channels and offers an optional in-game Overwolf UI for Spotify-based control.",
+      "problem": "Most music bots require managing tracks via Discord commands; gamers want quick control without alt-tabbing, and Spotify integration adds additional platform constraints.",
+      "solution": "Built a multi-user system with a hosted backend, a Discord music bot (audio streaming via Shoukaku), and an optional Overwolf React app that authenticates with Spotify + Discord and provides an in-game control UI.",
+      "highlights": [
+        "Enabled in-game music control without leaving the game",
+        "Designed for multi-user Spotify accounts and planned for public release"
+      ],
+      "responsibilities": [
+        "Discord bot development and audio streaming integration",
+        "Hosted backend implementation",
+        "Overwolf app frontend (React + JavaScript) and build-to-static packaging",
+        "Spotify + Discord OAuth integration"
+      ],
+      "stack": {
+        "languages": [
+          "JavaScript"
+        ],
+        "frontend": [
+          "React"
+        ],
+        "backend": [
+          "Node.js"
+        ],
+        "libraries": [
+          "Shoukaku"
+        ],
+        "platforms": [
+          "Discord",
+          "Spotify",
+          "Overwolf"
+        ]
+      },
+      "features": [
+        "Audio streaming into Discord voice channels (Shoukaku)",
+        "Optional Overwolf in-game UI control layer",
+        "Spotify OAuth + Discord OAuth",
+        "Spotify API feature support (multi-function control layer)",
+        "Build pipeline to static HTML for Overwolf hosting"
+      ],
+      "challenges": [
+        "Shipping constraints and platform policy risk (Spotify ToS)",
+        "Coordinating bot/backend/app flows for multi-user auth"
+      ],
+      "outcome": [
+        "Reached production-ready state; Spotify marketplace submission rejected due to platform policy (Discord dependency), not technical issues"
+      ],
+      "links": {},
+      "difficulty": "Advanced",
+      "tags": [
+        "Discord Bot",
+        "Spotify API",
+        "Overwolf",
+        "Node.js",
+        "React"
+      ],
+      "featured": true,
+      "priority": 3
+    }
+  ]
+}
